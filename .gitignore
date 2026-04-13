@@ -1,0 +1,17 @@
+# Real API keys — never commit. See Secrets.swift.example for the template.
+ArsenalTracker/ArsenalTracker/Secrets.swift
+
+# Xcode
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Swift Package Manager
+.swiftpm/
+Packages/
+Package.resolved
