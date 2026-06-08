@@ -2,41 +2,56 @@
 
 Guidance for Claude Code (claude.ai/code) when working in this repository.
 
-## Repository status
+## Repository purpose
 
-This repository is currently **empty** — no source files, no commits, no build
-configuration. It is a fresh scaffold named `learningtocode` owned by
-`ahujakaran`.
+This is **`ahujakaran`'s AI-native product builder learning repo** — a 30-day
+curriculum to go from PM with 10+ years of product experience to a full-stack
+AI-native builder who can take ideas from concept to shipped iOS and web apps.
 
-When you (Claude) are asked to add code here, treat every decision as
-establishing a convention for the project. There is no existing style, stack,
-or structure to conform to yet.
+The curriculum lives in Notion:
+**Hub:** https://app.notion.com/p/3799860b76248162a3b2f2edd432836e
 
-## What to do on first real task
+Each day builds on the previous. Code from workshops accumulates here.
 
-When the user makes the first substantive request (e.g. "set up a Python
-project", "add a hello-world in Rust", "start a small web app"):
+## Stack (established Day 1)
 
-1. **Confirm the stack** if the user hasn't specified one. Don't silently pick
-   a language or framework — ask which they want to learn, since the repo name
-   suggests this is a learning project.
-2. **Initialize minimally.** Add only what the task requires. Avoid scaffolding
-   tools (cookiecutter, create-react-app, etc.) unless the user asks — they
-   generate a lot of files that obscure what's actually going on, which
-   defeats the point of a learning repo.
-3. **Update this file** with the real conventions (build commands, test
-   commands, directory layout) once the project has shape. Replace this
-   "Repository status" section with actual content.
+- **Language:** Python (Day 1-5 scripts), TypeScript/React/Next.js (Day 6+ web), Swift/SwiftUI (Day 15+ iOS)
+- **AI:** Claude Code (Sonnet 4.6 daily, Opus 4.8 for complex architecture)
+- **Design:** Claude Artifacts + Figma MCP
+- **Infra:** Supabase (DB + auth), Vercel (web deploy), TestFlight (iOS)
+
+## Coding conventions
+
+- Clear variable names. No comments that restate what code does — only WHY something non-obvious is done.
+- Small functions. Keep files under 200 lines; split when they grow.
+- Always run code before reporting success.
+- Test at system boundaries (user input, external APIs) — don't over-validate internal logic.
 
 ## Development workflow
 
-- **Branch:** all development on this session happens on
-  `claude/add-claude-documentation-gVclU`. Do not push to `main` or any other
-  branch without explicit permission.
-- **Commits:** create descriptive commits. Only commit when the user asks.
-- **Push:** use `git push -u origin <branch>`. Retry with exponential backoff
-  only on network errors.
-- **PRs:** do not open a pull request unless the user explicitly requests one.
+- **Branch:** `claude/happy-pascal-p1ghdz` (current session). Never push to `main` without explicit permission.
+- **Commits:** descriptive messages. Only commit when asked.
+- **Push:** `git push -u origin <branch>`. Retry with exponential backoff only on network errors.
+- **PRs:** do not open a pull request unless explicitly requested.
+
+## GitHub interactions
+
+- Use the `mcp__github__*` MCP tools for any GitHub operation. `gh` CLI is not available.
+- Scoped to `ahujakaran/learningtocode` only.
+
+## Directory layout
+
+```
+learningtocode/
+├── day01/          # Python basics, CLI task tracker
+├── day02/          # CLAUDE.md patterns, memory experiments
+├── day03/          # MCP server configs
+├── day06/          # First Next.js web app
+├── day15/          # First SwiftUI iOS app
+└── ...
+```
+
+Each day's workshop output lives in `dayNN/`. Keep each folder self-contained.
 
 ## GitHub interactions
 
@@ -62,22 +77,20 @@ project", "add a hello-world in Rust", "start a small web app"):
   system, a test runner, a directory layout), update the relevant sections
   here so future sessions have accurate guidance.
 
-## Sections to fill in as the project grows
+## Build & run
 
-Leave these headings in place and populate them when the information exists.
+- Python scripts: `python dayNN/script.py`
+- Next.js web app (Day 6+): `cd day06 && npm run dev`
+- iOS app (Day 15+): open `day15/` in Xcode, build to simulator
 
-### Build & run
+## Tests & linting
 
-_Not yet applicable — no code in the repository._
+- Python: no test framework yet; Claude runs scripts directly to verify
+- Web: Jest + React Testing Library (added Day 21)
+- iOS: XCTest (added Day 21)
 
-### Tests & linting
+## Key reference
 
-_Not yet applicable._
-
-### Directory layout
-
-_Not yet applicable._
-
-### Key modules / entry points
-
-_Not yet applicable._
+- Notion curriculum hub: https://app.notion.com/p/3799860b76248162a3b2f2edd432836e
+- Claude Code docs: https://code.claude.com/docs/en/overview
+- Model reference: Opus 4.8 for architecture, Sonnet 4.6 for daily work
